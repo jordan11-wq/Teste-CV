@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #1C1C1E;
+    --color-accent: #E8634A;
+    --color-bg: #FAFAFA;
+    --color-text: #2D2D2D;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAFAFA;
+    color: #2D2D2D;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Global Visual Texture — Inline SVG feTurbulence Noise Overlay at 0.05 Opacity */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+}
+
+/* Micro-interactions — Fixed Design System */
+.btn-magnetic {
+  transition:
+    transform 0.36s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.36s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease;
+  will-change: transform;
+}
+
+.btn-magnetic:hover {
+  transform: scale(1.03);
+}
+
+.btn-magnetic:active {
+  transform: scale(0.99);
+}
+
+.interactive-lift {
+  transition:
+    transform 0.26s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    color 0.24s ease,
+    opacity 0.24s ease;
+}
+
+.interactive-lift:hover {
+  transform: translateY(-1px);
+}
+
+.experience-card {
+  transition:
+    transform 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.experience-card:hover {
+  transform: scale(1.01);
+  box-shadow: 0 28px 65px -15px rgba(28, 28, 30, 0.13), 0 10px 24px -6px rgba(232, 99, 74, 0.10);
+}
+
+/* Animated Underline for Contact Links */
+.contact-link-underline {
+  position: relative;
+}
+
+.contact-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background-color: #E8634A;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.group:hover .contact-link-underline::after,
+.contact-link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* Timeline Dot One-Shot Pulse Keyframe Triggered via Class */
+@keyframes dotPulseOnce {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 99, 74, 0.65);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(232, 99, 74, 0);
+    transform: scale(1.22);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 99, 74, 0);
+    transform: scale(1);
+  }
+}
+
+.dot-pulse-active {
+  animation: dotPulseOnce 0.95s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1 forwards;
+}
+
+/* Custom Subtle Architectural Grid Background */
+.architectural-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(28, 28, 30, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 28, 30, 0.035) 1px, transparent 1px);
+}
